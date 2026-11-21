@@ -2,13 +2,19 @@
 
 ## Bernoulli Model
 
-### Distribution Functions
+The *Bernoulli* random variable is the simplest discrete random variable that contains only two outcomes: success and failure. The probability of success is $p$, where $p$ is a number between 0 and 1. The distribution function for a *Bernoulli* random variable is defined as
 
-### Expected Value
+| $X$ | $\mP(X = x)$ |
+|:----|:-----------|
+| 1   | $p$        |
+| 0   | $1-p$      |
 
-### Variance
+
+where $
 
 ## Binomial Model
+
+
 
 ### Distribution Functions
 

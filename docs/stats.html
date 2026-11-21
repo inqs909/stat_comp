@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.31">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; Statistics – Statistical Computing</title>
+<title>3&nbsp; Statistical Estimators – Statistical Computing</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -38,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9e4e246ad1a9bfa6005dc7158d2e8e91.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9157b003a7c6e582798479ca781271e4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -76,6 +82,35 @@ ul.task-list li input[type="checkbox"] {
   });
 </script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -88,7 +123,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./probstats.html">Probability and Statistics Review</a></li><li class="breadcrumb-item"><a href="./stats.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Statistics</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./probstats.html">Probability and Statistics Review</a></li><li class="breadcrumb-item"><a href="./stats.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Statistical Estimators</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -169,7 +204,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./stats.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Statistics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Statistical Estimators</span></span></a>
   </div>
 </li>
       </ul>
@@ -336,15 +371,31 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#random-sample" id="toc-random-sample" class="nav-link active" data-scroll-target="#random-sample"><span class="header-section-number">3.1</span> Random Sample</a></li>
+  <li><a href="#statistical-estimators" id="toc-statistical-estimators" class="nav-link" data-scroll-target="#statistical-estimators"><span class="header-section-number">3.2</span> Statistical Estimators</a>
+  <ul class="collapse">
+  <li><a href="#maximum-likelihood-estimator" id="toc-maximum-likelihood-estimator" class="nav-link" data-scroll-target="#maximum-likelihood-estimator"><span class="header-section-number">3.2.1</span> Maximum Likelihood Estimator</a></li>
+  <li><a href="#method-of-moments" id="toc-method-of-moments" class="nav-link" data-scroll-target="#method-of-moments"><span class="header-section-number">3.2.2</span> Method of Moments</a></li>
+  </ul></li>
+  <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources"><span class="header-section-number">3.3</span> Resources</a>
+  <ul class="collapse">
+  <li><a href="#extra-resources-on-maximum-likelihood-estimators" id="toc-extra-resources-on-maximum-likelihood-estimators" class="nav-link" data-scroll-target="#extra-resources-on-maximum-likelihood-estimators"><span class="header-section-number">3.3.1</span> Extra Resources on Maximum Likelihood Estimators</a></li>
+  <li><a href="#extra-resources-on-method-of-moments-estimators" id="toc-extra-resources-on-method-of-moments-estimators" class="nav-link" data-scroll-target="#extra-resources-on-method-of-moments-estimators"><span class="header-section-number">3.3.2</span> Extra Resources on Method of Moments Estimators</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./probstats.html">Probability and Statistics Review</a></li><li class="breadcrumb-item"><a href="./stats.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Statistics</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./probstats.html">Probability and Statistics Review</a></li><li class="breadcrumb-item"><a href="./stats.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Statistical Estimators</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Statistics</span></h1>
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Statistical Estimators</span></h1>
 </div>
 
 
@@ -361,8 +412,73 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="random-sample" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="random-sample"><span class="header-section-number">3.1</span> Random Sample</h2>
+<p>When collecting a random sample, it is believed that the data comes from a probability distribution <span class="math inline">\(F(\boldsymbol \theta)\)</span>, where <span class="math inline">\(\boldsymbol \theta = (\theta_1, \theta_2, \ldots, \theta_p)^{\mathrm T}\)</span> is a vector of parameters that describe the distribution. It is assumed that the random sample is a collection of random variables, denoted as <span class="math inline">\(X_1, \cdots, X_n\)</span>, that are iid (identical and independently distributed<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>). Using this random sample, one infers the value of the parameters <span class="math inline">\(\boldsymbol \theta\)</span> by functions (statistics) on the random sample.</p>
+</section>
+<section id="statistical-estimators" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="statistical-estimators"><span class="header-section-number">3.2</span> Statistical Estimators</h2>
+<p>A statistical estimator is a function designed to provide a point estimate, or interval estimate, of an unknown parameter in <span class="math inline">\(\boldsymbol \theta\)</span>. Common statistical estimators can be the mean, <span class="math inline">\(\bar X = \frac{1}{n}\sum^n_{i=1} X_i\)</span>, or standard deviation, <span class="math inline">\(S^2 = \frac{1}{n-1}\sum^{n}_{i=1}(X_i - \bar X)^2\)</span>. Other estimators can be obtained by applying a procedure such as the <a href="https://en.wikipedia.org/wiki/Maximum_likelihood_estimation">maximum likelihood estimation</a>, <a href="https://en.wikipedia.org/wiki/Method_of_moments_(statistics)">method of moments</a> or a <a href="https://en.wikipedia.org/wiki/Bayes_estimator">Bayes Estimator</a>.</p>
+<section id="maximum-likelihood-estimator" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="maximum-likelihood-estimator"><span class="header-section-number">3.2.1</span> Maximum Likelihood Estimator</h3>
+<section id="likelihood-function" class="level4" data-number="3.2.1.1">
+<h4 data-number="3.2.1.1" class="anchored" data-anchor-id="likelihood-function"><span class="header-section-number">3.2.1.1</span> Likelihood Function</h4>
+<p>Using the joint pdf or pmf of the sample <span class="math inline">\(\boldsymbol X\)</span>, the likelihood function is a function of <span class="math inline">\(\boldsymbol \theta\)</span>, given the observed data <span class="math inline">\(\boldsymbol X =\boldsymbol x\)</span>, defined as</p>
+<p><span class="math display">\[
+L(\boldsymbol \theta|\boldsymbol x)=f(\boldsymbol x|\boldsymbol \theta)
+\]</span></p>
+<p>If the data is iid, then</p>
+<p><span class="math display">\[
+f(\boldsymbol x|\boldsymbol \theta) = \prod^n_{i=1}f(x_i|\boldsymbol\theta)
+\]</span></p>
+</section>
+<section id="estimator" class="level4" data-number="3.2.1.2">
+<h4 data-number="3.2.1.2" class="anchored" data-anchor-id="estimator"><span class="header-section-number">3.2.1.2</span> Estimator</h4>
+<p>The maximum likelihood estimator are the estimates of <span class="math inline">\(\boldsymbol \theta\)</span> that maximize <span class="math inline">\(L(\boldsymbol\theta)\)</span>.</p>
+</section>
+<section id="log-likelihood-approach" class="level4" data-number="3.2.1.3">
+<h4 data-number="3.2.1.3" class="anchored" data-anchor-id="log-likelihood-approach"><span class="header-section-number">3.2.1.3</span> Log-Likelihood Approach</h4>
+<p>If <span class="math inline">\(\ln\{L(\boldsymbol \theta)\}\)</span> is monotone of <span class="math inline">\(\boldsymbol \theta\)</span>, then maximizing <span class="math inline">\(\ln\{L(\boldsymbol \theta)\}\)</span> will yield the maximum likelihood estimators.</p>
+</section>
+</section>
+<section id="method-of-moments" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="method-of-moments"><span class="header-section-number">3.2.2</span> Method of Moments</h3>
+<p>Let the <span class="math inline">\(k\)</span>th moment be defined as <span class="math inline">\(\mu_k\)</span> and the corresponding <span class="math inline">\(k\)</span>th moment average <span class="math inline">\(\frac{1}{n}\sum^n_{i=1}X_i^{k}\)</span>:</p>
+<p><span class="math display">\[
+\mu_k = \frac{1}{n}\sum^n_{i=1}X_i^k.
+\]</span></p>
+<p>The parameter estimates are for <span class="math inline">\(t\)</span> parameters are the solutions for <span class="math inline">\(\mu_k\)</span> for <span class="math inline">\(k=1,\ldots,t\)</span>.</p>
+</section>
+</section>
+<section id="resources" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="resources"><span class="header-section-number">3.3</span> Resources</h2>
+<section id="extra-resources-on-maximum-likelihood-estimators" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="extra-resources-on-maximum-likelihood-estimators"><span class="header-section-number">3.3.1</span> Extra Resources on Maximum Likelihood Estimators</h3>
+<p><a href="https://probability4datascience.com/video_ch08.html">Probability 4 Data Science</a></p>
+<p><a href="https://www.youtube.com/watch?v=93fPFOf547Q">MLE Basics</a></p>
+<p><a href="https://www.youtube.com/watch?v=n8YcOUZRZy8">MLE of Poisson</a></p>
+<p><a href="https://www.youtube.com/watch?v=Cq9qADGtc1s">MLE of Uniform</a></p>
+<p><a href="https://www.youtube.com/watch?v=lp_RvQe7gec&amp;list=PLdxWrq0zBgPXWD7_sc7uf8BdirORFRA2-&amp;index=2">MLE of Binomial</a></p>
+<section id="in-mms-chapter-7" class="level4" data-number="3.3.1.1">
+<h4 data-number="3.3.1.1" class="anchored" data-anchor-id="in-mms-chapter-7"><span class="header-section-number">3.3.1.1</span> In MMS Chapter 7:</h4>
+<p>Problems: 27.b; 33.a</p>
+</section>
+</section>
+<section id="extra-resources-on-method-of-moments-estimators" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="extra-resources-on-method-of-moments-estimators"><span class="header-section-number">3.3.2</span> Extra Resources on Method of Moments Estimators</h3>
+<p><a href="https://probability4datascience.com/ch08.html">Probability 4 Data Science</a></p>
+<p><a href="https://youtu.be/I2ZfKIHMb2o">Method of Moments Basics</a></p>
+<p><a href="https://youtu.be/GwDzZuwTsxM">Methods of Moments: Mean and Variance</a></p>
 
 
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>This means that the random variables <span class="math inline">\(X_1, \ldots, X_n\)</span>, come from the same distribution and the value for one random variable will not influence the value of a different random variable. See <a href="https://en.wikipedia.org/wiki/Independent_and_identically_distributed_random_variables">here</a> for more information.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -416,13 +532,14 @@ ul.task-list li input[type="checkbox"] {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

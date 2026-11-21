@@ -17,7 +17,6 @@ book:
 
   chapters:
     - index.qmd
-    - preface.qmd
     - part: probstats.qmd
       chapters:
         - rv.qmd
@@ -70,8 +69,5 @@ format:
   epub: default
 
 editor: source
-
-comments:
-  hypothesis: true
   
 citation: true
