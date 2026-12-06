@@ -75,12 +75,6 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script async="" src="https://hypothes.is/embed.js"></script>
-<script>
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    document.body.classList.add('hypothesis-enabled');
-  });
-</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -172,12 +166,6 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Introduction</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./preface.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">preface.html</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -379,13 +367,15 @@ window.Quarto = {
   <li><a href="#random-sample" id="toc-random-sample" class="nav-link active" data-scroll-target="#random-sample"><span class="header-section-number">3.1</span> Random Sample</a></li>
   <li><a href="#statistical-estimators" id="toc-statistical-estimators" class="nav-link" data-scroll-target="#statistical-estimators"><span class="header-section-number">3.2</span> Statistical Estimators</a>
   <ul class="collapse">
-  <li><a href="#maximum-likelihood-estimator" id="toc-maximum-likelihood-estimator" class="nav-link" data-scroll-target="#maximum-likelihood-estimator"><span class="header-section-number">3.2.1</span> Maximum Likelihood Estimator</a></li>
-  <li><a href="#method-of-moments" id="toc-method-of-moments" class="nav-link" data-scroll-target="#method-of-moments"><span class="header-section-number">3.2.2</span> Method of Moments</a></li>
+  <li><a href="#maximum-likelihood-estimator" id="toc-maximum-likelihood-estimator" class="nav-link" data-scroll-target="#maximum-likelihood-estimator">Maximum Likelihood Estimator</a></li>
+  <li><a href="#method-of-moments" id="toc-method-of-moments" class="nav-link" data-scroll-target="#method-of-moments">Method of Moments</a></li>
+  <li><a href="#bayesian-estimator" id="toc-bayesian-estimator" class="nav-link" data-scroll-target="#bayesian-estimator">Bayesian Estimator</a></li>
   </ul></li>
   <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources"><span class="header-section-number">3.3</span> Resources</a>
   <ul class="collapse">
-  <li><a href="#extra-resources-on-maximum-likelihood-estimators" id="toc-extra-resources-on-maximum-likelihood-estimators" class="nav-link" data-scroll-target="#extra-resources-on-maximum-likelihood-estimators"><span class="header-section-number">3.3.1</span> Extra Resources on Maximum Likelihood Estimators</a></li>
-  <li><a href="#extra-resources-on-method-of-moments-estimators" id="toc-extra-resources-on-method-of-moments-estimators" class="nav-link" data-scroll-target="#extra-resources-on-method-of-moments-estimators"><span class="header-section-number">3.3.2</span> Extra Resources on Method of Moments Estimators</a></li>
+  <li><a href="#maximum-likelihood-estimators" id="toc-maximum-likelihood-estimators" class="nav-link" data-scroll-target="#maximum-likelihood-estimators">Maximum Likelihood Estimators</a></li>
+  <li><a href="#method-of-moments-estimators" id="toc-method-of-moments-estimators" class="nav-link" data-scroll-target="#method-of-moments-estimators">Method of Moments Estimators</a></li>
+  <li><a href="#bayesian-estimators" id="toc-bayesian-estimators" class="nav-link" data-scroll-target="#bayesian-estimators">Bayesian Estimators</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -418,57 +408,65 @@ window.Quarto = {
 </section>
 <section id="statistical-estimators" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="statistical-estimators"><span class="header-section-number">3.2</span> Statistical Estimators</h2>
-<p>A statistical estimator is a function designed to provide a point estimate, or interval estimate, of an unknown parameter in <span class="math inline">\(\boldsymbol \theta\)</span>. Common statistical estimators can be the mean, <span class="math inline">\(\bar X = \frac{1}{n}\sum^n_{i=1} X_i\)</span>, or standard deviation, <span class="math inline">\(S^2 = \frac{1}{n-1}\sum^{n}_{i=1}(X_i - \bar X)^2\)</span>. Other estimators can be obtained by applying a procedure such as the <a href="https://en.wikipedia.org/wiki/Maximum_likelihood_estimation">maximum likelihood estimation</a>, <a href="https://en.wikipedia.org/wiki/Method_of_moments_(statistics)">method of moments</a> or a <a href="https://en.wikipedia.org/wiki/Bayes_estimator">Bayes Estimator</a>.</p>
-<section id="maximum-likelihood-estimator" class="level3" data-number="3.2.1">
-<h3 data-number="3.2.1" class="anchored" data-anchor-id="maximum-likelihood-estimator"><span class="header-section-number">3.2.1</span> Maximum Likelihood Estimator</h3>
-<section id="likelihood-function" class="level4" data-number="3.2.1.1">
-<h4 data-number="3.2.1.1" class="anchored" data-anchor-id="likelihood-function"><span class="header-section-number">3.2.1.1</span> Likelihood Function</h4>
-<p>Using the joint pdf or pmf of the sample <span class="math inline">\(\boldsymbol X\)</span>, the likelihood function is a function of <span class="math inline">\(\boldsymbol \theta\)</span>, given the observed data <span class="math inline">\(\boldsymbol X =\boldsymbol x\)</span>, defined as</p>
+<p>A statistical estimator is a function designed to provide a point estimate, or interval estimate, of an unknown parameter in <span class="math inline">\(\boldsymbol \theta\)</span>. Common statistical estimators can be the mean, <span class="math inline">\(\bar X = \frac{1}{n}\sum^n_{i=1} X_i\)</span>, or standard deviation, <span class="math inline">\(S^2 = \frac{1}{n-1}\sum^{n}_{i=1}(X_i - \bar X)^2\)</span>. Other estimators can be obtained by applying a procedure such as <a href="https://en.wikipedia.org/wiki/Maximum_likelihood_estimation">maximum likelihood estimation</a>, <a href="https://en.wikipedia.org/wiki/Method_of_moments_(statistics)">method of moments</a> or a <a href="https://en.wikipedia.org/wiki/Bayes_estimator">Bayesian Estimator</a>.</p>
+<section id="maximum-likelihood-estimator" class="level3">
+<h3 class="anchored" data-anchor-id="maximum-likelihood-estimator">Maximum Likelihood Estimator</h3>
+<p><em>Maximum Likelihood Estimator</em> estimates the parameters <span class="math inline">\(\boldsymbol \theta\)</span> from a random sample <span class="math inline">\(\boldsymbol X\)</span> by finding the values of <span class="math inline">\(\boldsymbol\theta\)</span> that maximizes a likelihood function. The likelihood function is the probability function the data most likely came from, given the parameters <span class="math inline">\(\boldsymbol \theta\)</span>.</p>
+<section id="likelihood-function" class="level4">
+<h4 class="anchored" data-anchor-id="likelihood-function">Likelihood Function</h4>
+<p>Using the joint probability density/mass function of the sample <span class="math inline">\(\boldsymbol X\)</span>, the likelihood function of <span class="math inline">\(\boldsymbol \theta\)</span>, given the observed data <span class="math inline">\(\boldsymbol X =\boldsymbol x\)</span>, is defined as</p>
 <p><span class="math display">\[
 L(\boldsymbol \theta|\boldsymbol x)=f(\boldsymbol x|\boldsymbol \theta)
 \]</span></p>
-<p>If the data is iid, then</p>
+<p>If the data is <em>iid</em>, then</p>
 <p><span class="math display">\[
 f(\boldsymbol x|\boldsymbol \theta) = \prod^n_{i=1}f(x_i|\boldsymbol\theta)
 \]</span></p>
 </section>
-<section id="estimator" class="level4" data-number="3.2.1.2">
-<h4 data-number="3.2.1.2" class="anchored" data-anchor-id="estimator"><span class="header-section-number">3.2.1.2</span> Estimator</h4>
+<section id="estimator" class="level4">
+<h4 class="anchored" data-anchor-id="estimator">Estimator</h4>
 <p>The maximum likelihood estimator are the estimates of <span class="math inline">\(\boldsymbol \theta\)</span> that maximize <span class="math inline">\(L(\boldsymbol\theta)\)</span>.</p>
 </section>
-<section id="log-likelihood-approach" class="level4" data-number="3.2.1.3">
-<h4 data-number="3.2.1.3" class="anchored" data-anchor-id="log-likelihood-approach"><span class="header-section-number">3.2.1.3</span> Log-Likelihood Approach</h4>
-<p>If <span class="math inline">\(\ln\{L(\boldsymbol \theta)\}\)</span> is monotone of <span class="math inline">\(\boldsymbol \theta\)</span>, then maximizing <span class="math inline">\(\ln\{L(\boldsymbol \theta)\}\)</span> will yield the maximum likelihood estimators.</p>
+<section id="log-likelihood-approach" class="level4">
+<h4 class="anchored" data-anchor-id="log-likelihood-approach">Log-Likelihood Approach</h4>
+<p>If <span class="math inline">\(\ln\{L(\boldsymbol \theta)\}\)</span> is monotone of <span class="math inline">\(\boldsymbol \theta\)</span>, then maximizing <span class="math inline">\(\ln\{L(\boldsymbol \theta)\}\)</span> with respect to <span class="math inline">\(\boldsymbol \theta\)</span> will yield the maximum likelihood estimators.</p>
 </section>
 </section>
-<section id="method-of-moments" class="level3" data-number="3.2.2">
-<h3 data-number="3.2.2" class="anchored" data-anchor-id="method-of-moments"><span class="header-section-number">3.2.2</span> Method of Moments</h3>
-<p>Let the <span class="math inline">\(k\)</span>th moment be defined as <span class="math inline">\(\mu_k\)</span> and the corresponding <span class="math inline">\(k\)</span>th moment average <span class="math inline">\(\frac{1}{n}\sum^n_{i=1}X_i^{k}\)</span>:</p>
+<section id="method-of-moments" class="level3">
+<h3 class="anchored" data-anchor-id="method-of-moments">Method of Moments</h3>
+<p>Let the <span class="math inline">\(k\)</span>th moment be defined as <span class="math inline">\(\mu_k = E(X^k)\)</span>. Setting the <span class="math inline">\(k\)</span>th moment equal to the <span class="math inline">\(k\)</span>th average:</p>
 <p><span class="math display">\[
-\mu_k = \frac{1}{n}\sum^n_{i=1}X_i^k.
+\mu_k = \frac{1}{n}\sum^n_{i=1}X_i^k,
 \]</span></p>
-<p>The parameter estimates are for <span class="math inline">\(t\)</span> parameters are the solutions for <span class="math inline">\(\mu_k\)</span> for <span class="math inline">\(k=1,\ldots,t\)</span>.</p>
+<p>the parameter estimates for <span class="math inline">\(t\)</span> parameters in <span class="math inline">\(\boldsymbol \theta\)</span> are the solutions of the systems of equation for <span class="math inline">\(\mu_k\)</span> for <span class="math inline">\(k=1,\ldots,t\)</span>.</p>
+</section>
+<section id="bayesian-estimator" class="level3">
+<h3 class="anchored" data-anchor-id="bayesian-estimator">Bayesian Estimator</h3>
 </section>
 </section>
 <section id="resources" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="resources"><span class="header-section-number">3.3</span> Resources</h2>
-<section id="extra-resources-on-maximum-likelihood-estimators" class="level3" data-number="3.3.1">
-<h3 data-number="3.3.1" class="anchored" data-anchor-id="extra-resources-on-maximum-likelihood-estimators"><span class="header-section-number">3.3.1</span> Extra Resources on Maximum Likelihood Estimators</h3>
-<p><a href="https://probability4datascience.com/video_ch08.html">Probability 4 Data Science</a></p>
-<p><a href="https://www.youtube.com/watch?v=93fPFOf547Q">MLE Basics</a></p>
-<p><a href="https://www.youtube.com/watch?v=n8YcOUZRZy8">MLE of Poisson</a></p>
-<p><a href="https://www.youtube.com/watch?v=Cq9qADGtc1s">MLE of Uniform</a></p>
-<p><a href="https://www.youtube.com/watch?v=lp_RvQe7gec&amp;list=PLdxWrq0zBgPXWD7_sc7uf8BdirORFRA2-&amp;index=2">MLE of Binomial</a></p>
-<section id="in-mms-chapter-7" class="level4" data-number="3.3.1.1">
-<h4 data-number="3.3.1.1" class="anchored" data-anchor-id="in-mms-chapter-7"><span class="header-section-number">3.3.1.1</span> In MMS Chapter 7:</h4>
-<p>Problems: 27.b; 33.a</p>
+<section id="maximum-likelihood-estimators" class="level3">
+<h3 class="anchored" data-anchor-id="maximum-likelihood-estimators">Maximum Likelihood Estimators</h3>
+<p><a href="https://probability4datascience.com/eBook/ch08-1.html">Probability 4 Data Science</a></p>
+<p><a href="https://www.youtube.com/watch?v=93fPFOf547Q">Knudson: MLE Basics</a></p>
+<p><a href="https://www.youtube.com/watch?v=XepXtl9YKwc">StatQuest: MLE Basics</a></p>
+<p><a href="https://www.youtube.com/watch?v=rCdxlN6Ph14">Brunton: MLE Basics</a></p>
+<p><a href="https://www.youtube.com/watch?v=n8YcOUZRZy8">MLE of Poisson Distribution</a></p>
+<p><a href="https://www.youtube.com/watch?v=Cq9qADGtc1s">MLE of Uniform Distribution</a></p>
+<p><a href="https://www.youtube.com/watch?v=lp_RvQe7gec&amp;list=PLdxWrq0zBgPXWD7_sc7uf8BdirORFRA2-&amp;index=2">MLE of Binomial Ditribution</a></p>
+<p><a href="https://www.youtube.com/watch?v=x5GOUgCTkjM">MLE of Normal Distribution</a></p>
 </section>
-</section>
-<section id="extra-resources-on-method-of-moments-estimators" class="level3" data-number="3.3.2">
-<h3 data-number="3.3.2" class="anchored" data-anchor-id="extra-resources-on-method-of-moments-estimators"><span class="header-section-number">3.3.2</span> Extra Resources on Method of Moments Estimators</h3>
-<p><a href="https://probability4datascience.com/ch08.html">Probability 4 Data Science</a></p>
+<section id="method-of-moments-estimators" class="level3">
+<h3 class="anchored" data-anchor-id="method-of-moments-estimators">Method of Moments Estimators</h3>
 <p><a href="https://youtu.be/I2ZfKIHMb2o">Method of Moments Basics</a></p>
 <p><a href="https://youtu.be/GwDzZuwTsxM">Methods of Moments: Mean and Variance</a></p>
+<p><a href="https://www.youtube.com/watch?v=IZk0Iq2hI3c">Brunton: Method of Moments</a></p>
+</section>
+<section id="bayesian-estimators" class="level3">
+<h3 class="anchored" data-anchor-id="bayesian-estimators">Bayesian Estimators</h3>
+<p><a href="https://probability4datascience.com/eBook/ch08-3.html">Probability 4 Data Science</a></p>
+<p><a href="https://www.youtube.com/watch?v=xgfexqYxrDU&amp;list=PLMrJAkhIeNNT14qn1c5qdL29A1UaHamjx&amp;index=22">Brunton: Maximum <em>a posteriori</em> Estimation</a></p>
 
 
 </section>

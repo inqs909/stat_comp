@@ -1,88 +1,245 @@
 # Probability Models
 
-## Bernoulli Model
+## Bernoulli Random Variable
 
-The *Bernoulli* random variable is the simplest discrete random variable that contains only two outcomes: success and failure. The probability of success is $p$, where $p$ is a number between 0 and 1. The distribution function for a *Bernoulli* random variable is defined as
+The *Bernoulli* random variable ($X\sim\operatorname{Bernoulli}(p)$) is the simplest discrete random variable that contains only two outcomes: 0 or 1, success or failure. The probability of success is denoted as $p$, where $p$ is a number between 0 and 1. The distribution function for a *Bernoulli* random variable is defined as
 
-| $X$ | $\mP(X = x)$ |
+| $X$ | $\mathcal P(X = x)$ |
 |:----|:-----------|
 | 1   | $p$        |
 | 0   | $1-p$      |
 
+### Expected Value and Variance
 
-where $
+$$
+\mathcal E(X)=p,\qquad \operatorname{\mathcal Var}(X)=p(1-p).
+$$
 
-## Binomial Model
+
+### Further Resources
+
+[Bernoulli Distribution - JBStatisics Youtube Video](https://www.youtube.com/watch?v=bT1p5tJwn_0)
+
+[Bernoulli and Binomial Random Variable - Brunton Youtube Video](https://www.youtube.com/watch?v=Tc6g-Y-l0Rg)
+
+[Bernoulli Distribution - Wikipedia Page](https://en.wikipedia.org/wiki/Bernoulli_distribution)
+
+[Bernoulli Distributio - StatLect](https://www.statlect.com/probability-distributions/Bernoulli-distribution)
+
+[Bernoulli and Binomial Random Variable - LibreText Website](https://math.libretexts.org/Courses/Queens_College/Introduction_to_Probability_and_Mathematical_Statistics/09%3A_Week_9/9.03%3A_The_Bernoulli_and_Binomial_Random_Variables)
+
+[Common Discrete Random Variables - Prob 4 Data Science Website](https://probability4datascience.com/eBook/ch03-5.html)
+
+## Binomial Random Variable
+
+$X\sim\operatorname{Binomial}(n,p)$ counts successes in $n$ independent Bernoulli trials with the same success probability $p$. Here $n\ge1$ is the number of Bernoulli trials and $0<p<1$ represents the probability of Success. For this case, the observed value $x$ can take any value betweeen 0 and $n$.
+
+### Probability Mass Function
+
+$$
+\mathcal P(x)=\binom{n}{x}p^x(1-p)^{n-x},\qquad x=0,\ldots,n.
+$$
+
+### Expected Value and Variance
+
+$$
+\mathcal E(X)=np,\qquad \operatorname{\mathcal Var}(X)=np(1-p).
+$$
+
+### Moment Generating Function
+
+$$
+\mathcal M(t)=(1-p+pe^t)^n,\quad t\in\mathbb R;
+$$
+
+### Further Resources
+
+[Bernoulli and Binomial Random Variable - Brunton Youtube Video](https://www.youtube.com/watch?v=Tc6g-Y-l0Rg)
+
+[Binomial Distribution - Wikipedia Page](https://en.wikipedia.org/wiki/Bernoulli_distribution)
+
+[Bernoulli and Binomial Random Variable - LibreText Website](https://math.libretexts.org/Courses/Queens_College/Introduction_to_Probability_and_Mathematical_Statistics/09%3A_Week_9/9.03%3A_The_Bernoulli_and_Binomial_Random_Variables)
+
+[Binomial and Multinomial Distribution - Brunton Youtube Video](https://www.youtube.com/watch?v=UXB9eeMZfwo)
+
+[Common Discrete Random Variables - Prob 4 Data Science Website](https://probability4datascience.com/eBook/ch03-5.html)
+
+[Binomial Distribution - StatLect](https://www.statlect.com/probability-distributions/binomial-distribution)
+
+## Poisson Random Variable
+
+$X\sim\operatorname{Poisson}(\lambda)$ models discrete values (count) with mean $\lambda>0$. For this case, the observed value $x$ can take any positive integer or 0. 
+
+
+### Probability Mass Function
+$$
+\mathcal P(x)=\frac{e^{-\lambda}\lambda^x}{x!},\qquad x=0,1,2,\ldots.
+$$
+
+### Expected Value and Variance
+
+$$
+\mathcal E(X)=\lambda,\qquad \operatorname{\mathcal Var}(X)=\lambda.
+$$
+
+
+### Moment Generating Function
+
+$$
+\mathcal M(t)=\exp\{\lambda(e^t-1)\},\quad t\in\mathbb R;
+$$
+
+
+### Further Resources
 
 
 
-### Distribution Functions
+## Negative Binomial Random Variable
 
-### Expected Value
+$X\sim\operatorname{NegBin}(r,p)$ counts the number of **failures before the $r$th success** in independent Bernoulli trials, with $0<p<1$. The stopping-trial interpretation requires an integer $r\ge1$. For this case, the observed value $x$ can take any positive integer or 0. 
 
-### Variance
+### Probability Mass Function
 
-## Poisson Model
+$$
+\mathcal P(x)=\frac{\Gamma(x+r)}{\Gamma(r)\,x!}p^r(1-p)^x,
+\qquad x=0,1,2,\ldots.
+$$
 
-### Distribution Functions
+### Expected Value and Variance
 
-### Expected Value
+$$
+\mathcal E(X)=\frac{r(1-p)}p,\qquad
+\operatorname{\mathcal Var}(X)=\frac{r(1-p)}{p^2}.
+$$
 
-### Variance
 
-## Negative Binomial Model
+### Moment Generating Function
 
-### Distribution Functions
+$$
+\mathcal M(t)=\left[\frac{p}{1-(1-p)e^t}\right]^r,
+\qquad t<-\log(1-p).
+$$
 
-### Expected Value
 
-### Variance
+## Geometric Random Variable
 
-## Multinomial Model
+$X\sim\operatorname{Geometric}(p)$ counts **failures before the first success** in independent Bernoulli trials, with $0<p<1$.
 
-### Distribution Functions
 
-### Expected Value
+### Probability Mass Function
 
-### Variance
+$$
+\mathcal P(x)=p(1-p)^x,\qquad x=0,1,2,\ldots.
+$$
 
-## Uniform Model
+### Expected Value and Variance
 
-### Distribution Functions
+$$
+\mathcal E(X)=\frac{1-p}{p},\qquad
+\operatorname{\mathcal Var}(X)=\frac{1-p}{p^2}.
+$$
 
-### Expected Value
+### Moment Generating Function
 
-### Variance
+$$
+\mathcal M(t)=\frac{p}{1-(1-p)e^t},\qquad t<-\log(1-p).
+$$
 
-## Normal Model
 
-### Distribution Functions
+## Uniform Random Variable
 
-### Expected Value
+$X\sim\operatorname{Uniform}(a,b)$ has constant density on a finite interval, where $a<b$. The observed value $x$ can take any number between $a$ and $b$.
 
-### Variance
+### Probability Density Function
 
-## Gamma Model
+$$
+\mathcal f_X(x)=\frac1{b-a},\qquad a\le x\le b.
+$$
 
-### Distribution Functions
 
-### Expected Value
+### Expected value and Variance
 
-### Variance
+$$
+\mathcal E(X)=\frac{a+b}{2},\qquad
+\operatorname{\mathcal Var}(X)=\frac{(b-a)^2}{12}.
+$$
+
+## Normal Random Variable
+
+$X\sim N(\mu,\sigma^2)$ is symmetric and bell-shaped, with location $\mu\in\mathbb R$ and standard deviation $\sigma>0$. Its support is all of $\mathbb R$. 
+
+### Probability Density Function
+
+$$
+f_X(x)=\frac1{\sigma\sqrt{2\pi}}
+\exp\!\left[-\frac{(x-\mu)^2}{2\sigma^2}\right],\qquad x\in\mathbb R.
+$$
+
+
+### Expected value and Variance
+
+$$
+\mathcal E(X)=\mu,\qquad \operatorname{\mathcal Var}(X)=\sigma^2.
+$$
+
+### Moment Generating Function
+
+$$
+\mathcal M(t)=\exp\left(\mu t+\tfrac12\sigma^2t^2\right),\quad t\in\mathbb R.
+$$
+
+
+
+## Gamma Random Variable
+
+$X\sim\operatorname{Gamma}(\alpha,\beta)$ uses shape $\alpha>0$ and **rate** $\beta>0$. The observed $x$ value can be any positive real values.
+
+### Probability Density Function
+$$
+f_X(x)=\frac{\beta^\alpha}{\Gamma(\alpha)}
+x^{\alpha-1}e^{-\beta x},\qquad x>0,
+$$
+
+where $\Gamma(a)=\int_0^\infty u^{a-1}e^{-u}\,du$ is the gamma function.
+
+
+### Expected value and variance
+
+$$
+\mathcal E(X)=\frac\alpha\beta,\qquad
+\operatorname{\mathcal Var}(X)=\frac\alpha{\beta^2}.
+$$
+
+### Moment Generating Function
+
+$$
+\mathcal M(t)=\left(1-\frac t\beta\right)^{-\alpha},\qquad t<\beta.
+$$
+
 
 ## Beta Model
 
-### Distribution Functions
+$X\sim\operatorname{Beta}(\alpha,\beta)$ has two positive shape parameters, $\alpha>0$ and $\beta>0$, and the observed value $x$ can be any number between 0 and 1. It can model a continuously varying proportion or uncertainty about a success probability. Depending on its shapes, its density may be symmetric, skewed, uniform, or U-shaped.
 
-### Expected Value
+### Probability Density Function
 
-### Variance
+$$
+f_X(x)=\frac{x^{\alpha-1}(1-x)^{\beta-1}}{B(\alpha,\beta)},
+\qquad 0<x<1,
+$$
 
-## Weibull Model
+$$
+B(a,b)=\int_0^1u^{a-1}(1-u)^{b-1}\,du
+=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}.
+$$
 
-### Distribution Functions
 
-### Expected Value
+### Expected Value and Variance
 
-### Variance
+$$
+\mathcal E(X)=\frac\alpha{\alpha+\beta},\qquad
+\operatorname{\mathcal Var}(X)=
+\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}.
+$$
+
 

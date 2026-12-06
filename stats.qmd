@@ -9,20 +9,22 @@ When collecting a random sample, it is believed that the data comes from a proba
 
 ## Statistical Estimators
 
-A statistical estimator is a function designed to provide a point estimate, or interval estimate, of an unknown parameter in $\boldsymbol \theta$. Common statistical estimators can be the mean, $\bar X = \frac{1}{n}\sum^n_{i=1} X_i$, or standard deviation, $S^2 = \frac{1}{n-1}\sum^{n}_{i=1}(X_i - \bar X)^2$. Other estimators can be obtained by applying a procedure such as [maximum likelihood estimation](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation), [method of moments](https://en.wikipedia.org/wiki/Method_of_moments_(statistics)) or a [Bayes Estimator](https://en.wikipedia.org/wiki/Bayes_estimator).
+A statistical estimator is a function designed to provide a point estimate, or interval estimate, of an unknown parameter in $\boldsymbol \theta$. Common statistical estimators can be the mean, $\bar X = \frac{1}{n}\sum^n_{i=1} X_i$, or standard deviation, $S^2 = \frac{1}{n-1}\sum^{n}_{i=1}(X_i - \bar X)^2$. Other estimators can be obtained by applying a procedure such as [maximum likelihood estimation](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation), [method of moments](https://en.wikipedia.org/wiki/Method_of_moments_(statistics)) or a [Bayesian Estimator](https://en.wikipedia.org/wiki/Bayes_estimator).
 
 
 ### Maximum Likelihood Estimator
 
+*Maximum Likelihood Estimator* estimates the parameters $\boldsymbol \theta$ from a random sample $\boldsymbol X$ by finding the values of $\boldsymbol\theta$ that maximizes a likelihood function. The likelihood function is the probability function the data most likely came from, given the parameters $\boldsymbol \theta$. 
+
 #### Likelihood Function
 
-Using the joint pdf or pmf of the sample $\boldsymbol X$, the likelihood function is a function of $\boldsymbol \theta$, given the observed data $\boldsymbol X =\boldsymbol x$, defined as
+Using the joint probability density/mass function of the sample $\boldsymbol X$, the likelihood function  of $\boldsymbol \theta$, given the observed data $\boldsymbol X =\boldsymbol x$, is defined as
 
 $$
 L(\boldsymbol \theta|\boldsymbol x)=f(\boldsymbol x|\boldsymbol \theta)
 $$
 
-If the data is iid, then
+If the data is *iid*, then
 
 $$
 f(\boldsymbol x|\boldsymbol \theta) = \prod^n_{i=1}f(x_i|\boldsymbol\theta)
@@ -34,18 +36,19 @@ The maximum likelihood estimator are the estimates of $\boldsymbol \theta$ that 
 
 #### Log-Likelihood Approach
 
-If $\ln\{L(\boldsymbol \theta)\}$ is monotone of $\boldsymbol \theta$, then maximizing $\ln\{L(\boldsymbol \theta)\}$ will yield the maximum likelihood estimators.
+If $\ln\{L(\boldsymbol \theta)\}$ is monotone of $\boldsymbol \theta$, then maximizing $\ln\{L(\boldsymbol \theta)\}$ with respect to $\boldsymbol \theta$ will yield the maximum likelihood estimators.
 
 ### Method of Moments
 
-Let the $k$th moment be defined as $\mu_k$ and the corresponding $k$th moment average $\frac{1}{n}\sum^n_{i=1}X_i^{k}$:
+Let the $k$th moment be defined as $\mu_k = E(X^k)$. Setting the  $k$th moment equal to the $k$th average:
 
 $$
-\mu_k = \frac{1}{n}\sum^n_{i=1}X_i^k.
+\mu_k = \frac{1}{n}\sum^n_{i=1}X_i^k,
 $$
 
-The parameter estimates are for $t$ parameters are the solutions for $\mu_k$ for $k=1,\ldots,t$.
+the parameter estimates for $t$ parameters in $\boldsymbol \theta$ are the solutions of the systems of equation for $\mu_k$ for $k=1,\ldots,t$.
 
+### Bayesian Estimator
 
 ## Resources
 
@@ -73,6 +76,8 @@ The parameter estimates are for $t$ parameters are the solutions for $\mu_k$ for
 [Method of Moments Basics](https://youtu.be/I2ZfKIHMb2o)
 
 [Methods of Moments: Mean and Variance](https://youtu.be/GwDzZuwTsxM)
+
+[Brunton: Method of Moments](https://www.youtube.com/watch?v=IZk0Iq2hI3c)
 
 ### Bayesian Estimators
 

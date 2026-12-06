@@ -2,11 +2,239 @@
 
 ## Random Experiments
 
+A process that yields an outcome randomly.
+
 ## Probability
+
+#### Sample Space
+
+The *sample space* (S) is all the possible outcomes from an experiment.
+
+#### Event
+
+An *event* is a collection of outcomes of an experiment that is any subset of the sample space S (including S).
+
+**Disjoint Events**
+
+Two events **A** and **B** are considered disjoint if $P(A\cap B)=0$. In general terms, only one event can occur, not both.
+
+#### Conditional Probability
+
+Let there be 2 events **A** and **B**. Given that **B** has occurred, what is the probability that **A** occurs? The conditional probability requires there to be at least 2 events and one event must have occurred. Additionally, the events cannot be disjoint. Conditional probabilities are denoted as \$P(A\|B)\$, the probability of **A** given **B** has occurred.
+
+-   $P(A|B)=\frac{P(A\cap B)}{P(B)}$
+
+#### Independent Events
+
+Events **A** and **B** are considered independent if $P(A\cap B)=P(A)P(B)$. In other words, The occurrence of one event will not have an effect on the occurrence of the other event.
+
+#### Law of Total Probability
+
+The law of total probability allows you to compute the probability of an event **A** given that the sets {$B_1$, ... , $B_n$} partitions event **A**. The law of total probability is given as
+
+$$
+P(A) = \sum^n_{i=1}P(A\cap B_i) = \sum^n_{i=1}P(A|B_i)P(B_i)
+$$
+
+#### Baye's Theorem
+
+Baye's theorem computes the probability of an event $B_i$ given event **A**
+
+$$
+P(B_i|A) = \frac{P(A\cap B_i)}{P(A)}=\frac{P(A|B_i)P(B_i)}{\sum^n_{i=1}P(A|B_i)P(B_i)}
+$$
+
+
 
 ## Independence
 
 ## Random Variables
+
+A *random variable* (rv) is a function that maps a sample space to the real numbers. A rv is denoted by a capital letter ($X$). The observed value is denoted with a lower-case letter ($x$).
+
+#### Discrete Variables
+
+A random variable is considered to be discrete if it can only map to a finite or countably infinite number of distinct values.
+
+
+### Probability (Cumulative) Distribution Function
+
+The *cumulative distribution function* of a random variable $X$, expressed as $F_X(x)$, is defined as
+
+$$
+F_X(x) = P(X\leq x),
+$$
+
+providing the probability of observing $x$ or lower.
+
+#### Probability Mass Function (Categorical Variable)
+
+
+The *probability mass function* of a random variable, expressed as $f_X(x)$, is expressed as
+
+$$
+f_X(x)=\mathcal P(X=x),
+$$
+
+
+
+
+##### PMF
+
+The probability mass function of discrete variable can be represented by a formula, table, or a graph. The Probability of a random variable Y can be expressed as $P(Y=y)$ for all values of $y$.
+
+##### CDF
+
+The cumulative distribution function provides the $P(Y\leq y)$ for a random variable $Y$.
+
+##### Commonly Used Distributions
+
+| Distribution      | Parameter(s)      | PMF $P(Y=y)$                          |
+|-------------------|-------------------|---------------------------------------|
+| Bernoulli         | $p$               | $p$                                   |
+| Binomial          | $n$ and $p$       | $(^n_y)p^y(1-p)^{n-y}$                |
+| Geometric         | $p$               | $(1-p)^{y-1}p$                        |
+| Negative Binomial | $r$ and $p$       | $(^{y-1}_{r-1})p^{r-1}(1-p)^{y-r}$    |
+| Hypergeometric    | $N$, $n$, and $r$ | $\frac{(^r_y)(^{N-r}_{n-y})}{(^N_n)}$ |
+| Poisson           | $\lambda$         | $\frac{\lambda^y}{y!} e^{-\lambda}$   |
+
+#### Continuous Variables
+
+A random variable $X$ is considered continuous if the $P(X=x)$ does not exist.
+
+##### CDF
+
+The cumulative distribution function of $X$ provides the $P(X\leq x)$, denoted by $F(x)$, for the domain of $X$.
+
+Properties of the CDF of $X$:
+
+1.  $F(-\infty)\equiv \lim_{y\rightarrow -\infty}F(y)=0$
+2.  $F(\infty)\equiv \lim_{y\rightarrow \infty}F(y)=1$
+3.  $F(x)$ is a nondecreaseing function
+
+##### PDF
+
+The probability density function of the random variable $X$ is given by
+
+$$
+f(x)=\frac{dF(x)}{d(x)}=F^\prime(x)
+$$
+
+wherever the derivative exists.
+
+Properties of pdfs:
+
+1.  $f(x)\geq 0$
+2.  $\int^\infty_{-\infty}f(x)dx=1$
+3.  $P(a\leq X\leq b) = P(a<X<b)=\int^b_af(x)dx$
+
+##### Commonly Used Distributions
+
+| Distribution | Parameters           | PDF                                                                            |
+|--------------|----------------------|--------------------------------------------------------------------------------|
+| Uniform      | $a$ and $b$          | $\frac{1}{b-a}$                                                                |
+| Normal       | $\mu$ and $\sigma^2$ | $\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left\{-\frac{(x-\mu)^2}{2\sigma^2}\right\}$ |
+| Exponential  | $\lambda$            | $\lambda e^{-\lambda x}$                                                       |
+| Gamma        | $\alpha$ and $\beta$ | $\frac{x^{\alpha-1}e^{-x/\beta}}{\beta^\alpha\Gamma(\alpha)}$                  |
+| Beta         | $\alpha$ and $\beta$ | $\frac{x^{\alpha-1}(1-x)^{\beta-1}}{\int^1_0x^{\alpha-1}(1-x)^{\beta-1}dx}$    |
+
+
+**Disjoint Events**
+
+Two events **A** and **B** are considered disjoint if $P(A\cap B)=0$. In general terms, only one event can occur, not both.
+
+#### Conditional Probability
+
+Let there be 2 events **A** and **B**. Given that **B** has occurred, what is the probability that **A** occurs? The conditional probability requires there to be at least 2 events and one event must have occurred. Additionally, the events cannot be disjoint. Conditional probabilities are denoted as \$P(A\|B)\$, the probability of **A** given **B** has occurred.
+
+-   $P(A|B)=\frac{P(A\cap B)}{P(B)}$
+
+#### Independent Events
+
+Events **A** and **B** are considered independent if $P(A\cap B)=P(A)P(B)$. In other words, The occurrence of one event will not have an effect on the occurrence of the other event.
+
+#### Law of Total Probability
+
+The law of total probability allows you to compute the probability of an event **A** given that the sets {$B_1$, ... , $B_n$} partitions event **A**. The law of total probability is given as
+
+$$
+P(A) = \sum^n_{i=1}P(A\cap B_i) = \sum^n_{i=1}P(A|B_i)P(B_i)
+$$
+
+#### Baye's Theorem
+
+Baye's theorem computes the probability of an event $B_i$ given event **A**
+
+$$
+P(B_i|A) = \frac{P(A\cap B_i)}{P(A)}=\frac{P(A|B_i)P(B_i)}{\sum^n_{i=1}P(A|B_i)P(B_i)}
+$$
+
+### Thursday
+
+#### Discrete Variables
+
+A random variable is considered to be discrete if it can only map to a finite or countably infinite number of distinct values.
+
+##### PMF
+
+The probability mass function of discrete variable can be represented by a formula, table, or a graph. The Probability of a random variable Y can be expressed as $P(Y=y)$ for all values of $y$.
+
+##### CDF
+
+The cumulative distribution function provides the $P(Y\leq y)$ for a random variable $Y$.
+
+##### Commonly Used Distributions
+
+| Distribution      | Parameter(s)      | PMF $P(Y=y)$                          |
+|-------------------|-------------------|---------------------------------------|
+| Bernoulli         | $p$               | $p$                                   |
+| Binomial          | $n$ and $p$       | $(^n_y)p^y(1-p)^{n-y}$                |
+| Geometric         | $p$               | $(1-p)^{y-1}p$                        |
+| Negative Binomial | $r$ and $p$       | $(^{y-1}_{r-1})p^{r-1}(1-p)^{y-r}$    |
+| Hypergeometric    | $N$, $n$, and $r$ | $\frac{(^r_y)(^{N-r}_{n-y})}{(^N_n)}$ |
+| Poisson           | $\lambda$         | $\frac{\lambda^y}{y!} e^{-\lambda}$   |
+
+#### Continuous Variables
+
+A random variable $X$ is considered continuous if the $P(X=x)$ does not exist.
+
+##### CDF
+
+The cumulative distribution function of $X$ provides the $P(X\leq x)$, denoted by $F(x)$, for the domain of $X$.
+
+Properties of the CDF of $X$:
+
+1.  $F(-\infty)\equiv \lim_{y\rightarrow -\infty}F(y)=0$
+2.  $F(\infty)\equiv \lim_{y\rightarrow \infty}F(y)=1$
+3.  $F(x)$ is a nondecreaseing function
+
+##### PDF
+
+The probability density function of the random variable $X$ is given by
+
+$$
+f(x)=\frac{dF(x)}{d(x)}=F^\prime(x)
+$$
+
+wherever the derivative exists.
+
+Properties of pdfs:
+
+1.  $f(x)\geq 0$
+2.  $\int^\infty_{-\infty}f(x)dx=1$
+3.  $P(a\leq X\leq b) = P(a<X<b)=\int^b_af(x)dx$
+
+##### Commonly Used Distributions
+
+| Distribution | Parameters           | PDF                                                                            |
+|--------------|----------------------|--------------------------------------------------------------------------------|
+| Uniform      | $a$ and $b$          | $\frac{1}{b-a}$                                                                |
+| Normal       | $\mu$ and $\sigma^2$ | $\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left\{-\frac{(x-\mu)^2}{2\sigma^2}\right\}$ |
+| Exponential  | $\lambda$            | $\lambda e^{-\lambda x}$                                                       |
+| Gamma        | $\alpha$ and $\beta$ | $\frac{x^{\alpha-1}e^{-x/\beta}}{\beta^\alpha\Gamma(\alpha)}$                  |
+| Beta         | $\alpha$ and $\beta$ | $\frac{x^{\alpha-1}(1-x)^{\beta-1}}{\int^1_0x^{\alpha-1}(1-x)^{\beta-1}dx}$    |
+
+
 
 ### Discrete RV
 
